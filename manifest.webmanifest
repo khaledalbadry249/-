@@ -1,0 +1,33 @@
+{
+  "id": "./index.html",
+  "name": "مصحف المدينة | نسخة تجريبية",
+  "short_name": "مصحف تجريبي",
+  "description": "نسخة تجريبية من مصحف المدينة للقراءة والاستماع والتسميع.",
+  "lang": "ar",
+  "dir": "rtl",
+  "scope": "./",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#f7f0df",
+  "background_color": "#f7f0df",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
