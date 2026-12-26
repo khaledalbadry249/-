@@ -2,7 +2,7 @@
 // and API requests continue through the app's existing network/storage paths.
 const scope=new URL(self.registration.scope);
 const prefix=`mushaf-test-shell:${scope.pathname}:`;
-const cacheName=prefix+'4b51d51e52aeb182';
+const cacheName=prefix+'startup-v2';
 const core=["index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"].map(name=>new URL(name,scope).href);
 const shell=core[0];
 self.addEventListener('install',event=>{
@@ -28,7 +28,22 @@ self.addEventListener('fetch',event=>{
   const clean=url.origin+url.pathname;
   const appNavigation=request.mode==='navigate'&&(clean===scope.href||clean===shell);
   if(!appNavigation&&!core.includes(clean))return;
-  const key=appNavigation?shell:clean;
+  if(appNavigation){
+    const cached=caches.open(cacheName).then(async cache=>({cache,hit:await cache.match(shell)})).catch(()=>({}));
+    const network=cached.then(async ({cache})=>{
+      const response=await fetch(request,{cache:'no-cache',signal:AbortSignal.timeout(10000)});
+      if(cache&&response.ok&&!response.redirected&&(response.headers.get('content-type')||'').includes('text/html')){
+        // Store the complete response before it can replace the working shell.
+        return {response,stored:cache.put(shell,response.clone()).catch(()=>{})};
+      }
+      return {response};
+    });
+    event.waitUntil(network.then(({stored})=>stored).catch(()=>{}));
+    // Installed launches should never wait on a stalled connection if the shell is cached.
+    event.respondWith(cached.then(async ({hit})=>hit||(await network).response));
+    return;
+  }
+  const key=clean;
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName);
     try{
