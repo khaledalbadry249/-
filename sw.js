@@ -2,7 +2,7 @@
 // and API requests continue through the app's existing network/storage paths.
 const scope=new URL(self.registration.scope);
 const prefix=`mushaf-test-shell:${scope.pathname}:`;
-const cacheName=prefix+'startup-v2';
+const cacheName=prefix+'mushaf-pages-4a5e78dca29e';
 const core=["index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"].map(name=>new URL(name,scope).href);
 const shell=core[0];
 self.addEventListener('install',event=>{
