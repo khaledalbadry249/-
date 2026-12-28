@@ -1,4 +1,4 @@
-const C='quran-adhkar-v5';
+const C='quran-adhkar-v7';
 const CORE=['./','index.html','mushaf.html','manifest.json','icon-192.png','icon-512.png','share-card.png','share-qr.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

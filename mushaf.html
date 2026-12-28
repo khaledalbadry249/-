@@ -2468,7 +2468,7 @@ $('mfshare-page').onclick=async()=>{
   if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);toast('تم نسخ مرجع الصفحة')}catch{showNotice('مشاركة الصفحة',text)}
 };
-try{showHome();try{if(location.hash==='#opening')startDailyOpening();}catch(_){}}finally{document.documentElement.removeAttribute("data-daily-boot");}
+try{showHome();try{if(location.hash==='#opening'){startDailyOpening();requestAnimationFrame(()=>requestAnimationFrame(()=>parent.postMessage('opening-start','*')))}}catch(_){}}finally{document.documentElement.removeAttribute("data-daily-boot");}
 })();
 </script>
 <script>

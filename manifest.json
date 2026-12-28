@@ -1,13 +1,13 @@
 {
  "id": "./index.html",
- "name": "قرآن وأذكار",
- "short_name": "قرآن وأذكار",
+ "name": "مصحف المدينة والأذكار الصحيحة",
+ "short_name": "مصحف المدينة والأذكار الصحيحة",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "dir": "rtl",
  "lang": "ar",
- "background_color": "#163229",
+ "background_color": "#213d33",
  "theme_color": "#0e1c3d",
  "icons": [
   {
