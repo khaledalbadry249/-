@@ -2433,7 +2433,7 @@ function startDailyOpening(){
   const showLogo=()=>{if(decoded&&gate&&!ended)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!ended)host.dataset.ready=''}))};
   logo.decode().then(()=>{decoded=true;showLogo()}).catch(()=>{});
   revealTimer=setTimeout(()=>{gate=true;showLogo()},reduce?0:570);
-  if(!reduce)fadeTimer=setTimeout(()=>{if(!ended)host.dataset.exiting=''},3070);
+  if(!reduce)fadeTimer=setTimeout(()=>{if(!ended){host.dataset.exiting='';if(location.hash==='#opening')parent.postMessage('opening-done','*')}},3070);
  }catch(_){finish();}
 }
 
@@ -2468,7 +2468,7 @@ $('mfshare-page').onclick=async()=>{
   if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);toast('تم نسخ مرجع الصفحة')}catch{showNotice('مشاركة الصفحة',text)}
 };
-try{showHome();try{startDailyOpening();}catch(_){}}finally{document.documentElement.removeAttribute("data-daily-boot");}
+try{showHome();try{if(location.hash==='#opening')startDailyOpening();}catch(_){}}finally{document.documentElement.removeAttribute("data-daily-boot");}
 })();
 </script>
 <script>
@@ -3529,7 +3529,7 @@ function setupCompact(){
  q('coach-native-exact').onclick=()=>MushafAndroid.exactSettings();
  q('coach-native-test').onclick=()=>MushafAndroid.testReminder();
  details.addEventListener('toggle',()=>{if(details.open)MushafAndroid.reminderState()});
- MushafAndroid.reminderState();
+ window.MushafAndroid?.reminderState();
  function refresh(){const x=prefs();control.value=x.on?String(x.h):'0';dawn.value=x.dawn;q('coach-dawn-row').hidden=!x.on;paintRem(x);}
  control.onchange=()=>{q('coach-dawn-row').hidden=control.value==='0';paintRem(prefs())};
  form.onsubmit=e=>{
@@ -3574,11 +3574,10 @@ function makeBurst(){
   }svg.append(g);
  }return svg;
 }
-const joyOrder={welcome:[0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 16, 17, 18, 2, 14, 19, 11, 12, 20],recite:[3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 16, 17, 18, 2, 14, 19, 11, 12, 20, 0, 1],reminder:[4, 0, 1, 3, 5, 6, 7, 8, 9, 10, 13, 15, 16, 17, 18, 2, 14, 19, 11, 12, 20]};
+const joyOrder={welcome:[0,2,3,7,12,16],recite:[0,2,3,7,12,16],reminder:[0,2,3,7,12,16]};
 function joyItem(mode,count){const list=joyOrder[mode];return JOY_QUOTES[list[(count%list.length+list.length)%list.length]];}
-function nextJoy(mode){
- const key='mushaf.joy.'+mode+'.v1',value=loadJ(key,joyState[mode]);const index=Number.isSafeInteger(value)&&value>=0?Math.max(value,joyState[mode]):joyState[mode];
- joyState[mode]=index>=Number.MAX_SAFE_INTEGER-1?0:index+1;saveJ(key,joyState[mode]);return index;
+function nextJoy(){
+ try{let i=sessionStorage.getItem('joyNow');if(i===null){i=+localStorage.getItem('joyNext')||0;localStorage.setItem('joyNext',i+1);sessionStorage.setItem('joyNow',i)}return +i}catch(_){return 0}
 }
 function paintJoy(root,mode){
  const index=nextJoy(mode),quote=joyItem(mode,index),line=JOY_COPY[mode][index%JOY_COPY[mode].length],art=root.querySelector('.joy-art');
